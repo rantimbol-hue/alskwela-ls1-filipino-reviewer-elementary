@@ -1,4 +1,4 @@
-/* Filipino stimuli v4.1.1
+/* Filipino stimuli v4.1.3
    Original visual renditions for the quiz and report. Coordinates start at the top left. */
 globalThis.ls1FilipinoFigures = (() => {
   const width = 320;

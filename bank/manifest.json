@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "app_id": "Elementary_LS1_Filipino",
-  "bank_version": "1.0.0",
+  "bank_version": "1.0.2",
   "trial_size": 30,
   "foundation_count": 90,
-  "foundation_sha256": "4994d2f54cef51ba5cae7225fdf08fc4770436abbc0122e6e1e4d004c268c9c2",
+  "foundation_sha256": "37e197988ebbf561fb6393102469218bb39d9d97b91e2ea3c1230c933d983a23",
   "foundation_sets": [
     "A",
     "B",
