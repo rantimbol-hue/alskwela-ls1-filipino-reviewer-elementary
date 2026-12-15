@@ -1,5 +1,13 @@
 # ALSKwela A&E 2027 – Elementary LS1 Filipino
 
+## Illustrated reviewer v4.1.1
+
+Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Reviewer sa Filipino v4.1.1** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
+
+This release checks for app updates on launch and reconnect. Use **Tingnan ang mga update** on the home screen to check manually. If **Buksan muli ang reviewer** appears, select it to open the installed update. During a quiz, finish or use **I-save at lumabas** first. The separate question-bank button checks for additional sets.
+
+For future app releases, use a fresh cache name in sw.js and keep VERSION, the index.html appVersion and display labels, the version header in bank/stimulus-figures.js, report-v3-check.json and verify-update-v3.html in sync. The worker checks both the page and illustration versions before replacing the offline copy. Test an upgrade with saved progress and reopen offline before rollout.
+
 ## Files in the ZIP
 - `index.html`: self-contained 90-question mobile-first reviewer (no external libraries)
 - `sw.js`: offline-first service worker with dedicated Elementary LS1 Filipino cache
