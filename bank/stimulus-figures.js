@@ -1,4 +1,4 @@
-/* Filipino stimuli v4.2.0
+/* Filipino stimuli v4.2.1
    Original visual renditions for the quiz and report. Coordinates start at the top left. */
 globalThis.ls1FilipinoFigures = (() => {
   const width = 320;
@@ -337,7 +337,22 @@ globalThis.ls1FilipinoFigures = (() => {
       label('sumunod na linggo', 24, 121, 12);
       label('20', 262, 113, 13, true);
     })],
-    ['LS1F-ELEM-054', form('Library Request Form', ['Pamagat ng Aklat','Pangalan ng Humihiram'])],
+    ['LS1F-ELEM-054', {
+      ...figure(238, "Si Liza Cruz ay hihiram ng aklat na Ang Saranggola ni Nena Ramos. Sa pormularyo, ang patlang 1 ay para sa pamagat ng aklat at ang patlang 2 ay para sa pangalan ng humihiram.", ({box,label}) => {
+        box(0,0,320,238,pale);
+        box(0,0,320,34,'#153456');
+        label('Paghiram ng aklat',13,23,16,true,white);
+        label('Si Liza Cruz ay hihiram ng aklat na',14,56,16,false,ink);
+        label('Ang Saranggola ni Nena Ramos.',14,76,16,false,ink);
+        label('1. Pamagat ng aklat',14,106,16,true,ink);
+        label('2. Pangalan ng humihiram',14,174,16,true,ink);
+        for(const y of [115,183]){
+          box(14,y,292,34,'#66859a');
+          box(15,y+1,290,32,white);
+        }
+      }),
+      previous:{stimulus:"Sa library request form, kailangang ilagay ang “Pamagat ng Aklat” at “Pangalan ng Humihiram.”",figure:form('Library Request Form', ['Pamagat ng Aklat','Pangalan ng Humihiram'])}
+    }],
     ['LS1F-ELEM-055', figure(107, 'Asul na karatulang may palasong paitaas sa tabi ng salitang LABASAN.', ({box,label,path}) => {
       box(14, 13, 292, 81, blue);
       arrow(path, [63,77], [63,29], white);
