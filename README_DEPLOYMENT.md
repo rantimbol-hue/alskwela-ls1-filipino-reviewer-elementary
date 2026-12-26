@@ -2,16 +2,19 @@
 
 Bank 1.0.3 updates LS1F-ELEM-039. New attempts use the approved curriculum alignment. Saved attempts retain their original questions and scoring. Original authoring statistics describe the source draft. See bank/manifest.json for the current version and checksum.
 
-## Illustrated reviewer v4.1.4
+Bank 1.1.0 adds approved Set D (LS1F-ELEM-091 through LS1F-ELEM-120). Its 30 items cover all 17 competencies with 8 illustrations. Sets A–C and saved trials are preserved. The offline installer checks Set D before activation.
 
-Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Reviewer sa Filipino v4.1.4** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
+## Illustrated reviewer v4.2.0
+
+Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **Reviewer sa Filipino v4.2.0** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
 
 This release checks for app updates on launch and reconnect. Use **Tingnan ang mga update** on the home screen to check manually. If **Buksan muli ang reviewer** appears, select it to open the installed update. During a quiz, finish or use **I-save at lumabas** first. The separate question-bank button checks for additional sets.
 
 For future app releases, use a fresh cache name in sw.js and keep VERSION, the index.html appVersion and display labels, the version header in bank/stimulus-figures.js, report-v3-check.json and verify-update-v3.html in sync. The worker checks both the page and illustration versions before replacing the offline copy. Test an upgrade with saved progress and reopen offline before rollout.
 
-## Files in the ZIP
-- `index.html`: self-contained 90-question mobile-first reviewer (no external libraries)
+## Release files
+- `bank/` including the Set D file, `verify-update-v3.html`, `report-v3-check.json`
+- `index.html`: 120-question mobile-first reviewer (no external libraries)
 - `sw.js`: offline-first service worker with dedicated Elementary LS1 Filipino cache
 - `manifest.webmanifest`: installed name = **Elementary ALS A&E Reviewer LS 1 - Filipino**
 - `icon-192.png`, `icon-512.png`, `.nojekyll`

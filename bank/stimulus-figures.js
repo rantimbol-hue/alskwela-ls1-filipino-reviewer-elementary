@@ -1,4 +1,4 @@
-/* Filipino stimuli v4.1.4
+/* Filipino stimuli v4.2.0
    Original visual renditions for the quiz and report. Coordinates start at the top left. */
 globalThis.ls1FilipinoFigures = (() => {
   const width = 320;
@@ -375,4 +375,74 @@ globalThis.ls1FilipinoFigures = (() => {
       });
     })],
   ]);
+})();
+
+// Original Elementary LS1 Filipino classroom samples for Set D.
+(function(){
+const descriptions={
+  "99": "Pabatid. Palitan ng aklat. Linggo, alas-diyes ng umaga. Bulwagan ng barangay. Magdala ng isang aklat.",
+  "114": "Hiling ni Lina ang 6 na lapis na ihahatid sa 18 Kalye Ilang. Sa order form, lapis ang produkto, 8 ang bilang at 16 Kalye Ilang ang tirahan.",
+  "115": "Karatula. Palaruan. Isang palasong nakaturo sa kaliwa.",
+  "116": "Nasa ibabang kaliwa ang simula. Pakanan sa pahina ang unang palaso hanggang sa puno. Mula sa puno, pataas sa pahina ang palaso patungo sa balon. May daan din mula sa simula pataas sa tindahan.",
+  "117": "Tatlong disenyo para sa karatulang “Pahiram ng bisikleta”. Sa A ay larawan ng bisikleta, sa B ay larawan ng susi at sa C ay larawan ng orasan. Pare-pareho ang laki ng nakasulat.",
+  "118": "Dalawang anyo ng “Pila rito”. Sa A, mapusyaw na abong titik sa puti. Sa B, maitim na titik sa puti. Magkapareho ang laki, ayos at salita.",
+  "119": "Tala ng pangkat. Paligsahan sa pagbigkas. Sabado, alas-tres ng hapon sa tanghalan. Pagpapatala hanggang Biyernes sa aklatan.",
+  "120": "Kuwadro sa bidyo. Sa larawan ng papel, may putol-putol na linya sa gitna at palasong mula kanan pakaliwa. Nakasulat ang “Hakbang 1. Itapat ang mga gilid.” Sinasabi ng tinig, “Itapat ang dalawang gilid.”"
+},ink='#173651',teal='#08685d',mint='#d7f0e7',white='#ffffff',gold='#fac55e',rust='#8c4226'
+function add(n,height,title,paint){
+globalThis.ls1FilipinoFigures.set('LS1F-ELEM-'+String(n).padStart(3,'0'),{width:320,height,description:descriptions[n],draw(g){
+ const B=(x,y,w,h,c=white)=>g.box(x,y,w,h,c)
+ const T=(s,x,y,z=15,b=false,c=ink)=>g.label(s,x,y,z,b,c)
+ const F=(pts,fill)=>g.path(pts,{fill,closed:true})
+ B(0,0,320,height,'#e9f4f9');B(0,0,320,35,ink);T(title,12,23,16,true,white);T('HALIMBAWA',230,22,12,true,gold)
+ const R=(y,cols,rows,h=36)=>rows.forEach((row,i)=>row.forEach((v,j)=>{
+ B(cols[j],y+i*h,cols[j+1]-cols[j]-2,h-2,i?white:mint)
+ v.split('/').forEach((s,l)=>T(s,cols[j]+7,y+i*h+(v.includes('/')?h/2-4+l*18:h/2+5),15,!i,i?ink:teal))
+ }))
+ const dot=(x,y,r,c)=>F(Array.from({length:24},(_,k)=>[x+r*Math.cos(k*Math.PI/12),y+r*Math.sin(k*Math.PI/12)]),c)
+ paint(B,T,F,R,dot,g)
+}})
+}
+add(99,203,'Pabatid',(B,T,F,R)=>{
+ B(9,44,302,150);B(9,44,302,43,teal);T('PALITAN NG AKLAT',53,73,21,true,white)
+ T('Linggo, alas-diyes ng umaga',34,115,18,true);T('Bulwagan ng barangay',56,142,18,true);T('Magdala ng isang aklat.',72,175,16)
+})
+add(114,202,'Pagsuri sa order',(B,T,F,R)=>{
+ R(45,[8,101,208,314],[['Detalye','Hiling ni Lina','Order form'],['Produkto','Lapis','Lapis'],['Bilang','6','8'],['Tirahan','18 Kalye/Ilang','16 Kalye/Ilang']],37)
+})
+add(115,137,'Karatula',(B,T,F)=>{
+ B(9,44,302,84,teal);F([[21,86],[57,55],[57,77],[106,77],[106,95],[57,95],[57,117]],white);T('PALARUAN',124,96,28,true,white)
+})
+add(116,209,'Mapa ng liwasan',(B,T,F,R,dot)=>{
+ B(9,44,302,156);B(63,80,12,85,'#b8c6cc');B(69,153,181,12,teal);B(244,80,12,85,teal)
+ F([[151,142],[175,159],[151,176]],teal);F([[233,123],[250,100],[267,123]],teal)
+ for(const [x,y,t] of [[69,68,'Tindahan'],[250,68,'Balon'],[69,159,'Simula'],[250,159,'Puno']]){
+ dot(x,y,12,ink);dot(x,y,7,gold);T(t,x-t.length*4, y===68?56:190,15,true)
+ }
+})
+add(117,235,'Mga karatula',(B,T,F,R,dot)=>{
+ for(let i=0;i<3;i++){
+ let y=44+i*63;B(9,y,302,56);B(9,y,31,56,teal);T('ABC'[i],18,y+34,18,true,white);T('Pahiram ng bisikleta',124,y+34,17,true)
+ }
+ const ring=(x,y,r)=>{dot(x,y,r,ink);dot(x,y,r-3,white)}
+ ring(63,78,12);ring(100,78,12)
+ const line=(a,b,x,y)=>{let u=Math.atan2(y-b,x-a),dx=1.6*Math.sin(u),dy=-1.6*Math.cos(u);F([[a+dx,b+dy],[x+dx,y+dy],[x-dx,y-dy],[a-dx,b-dy]],ink)}
+ for(let l of [[63,78,74,62],[74,62,82,78],[63,78,82,78],[82,78,94,62],[74,62,94,62],[100,78,91,54],[91,54,100,54],[74,62,71,56],[65,56,77,56]])line(...l)
+ ring(67,134,13);B(79,131,30,6,ink);B(104,136,5,9,ink);B(95,136,5,6,ink)
+ ring(82,198,20);B(80,184,4,16,ink);B(82,197,11,4,ink)
+})
+add(118,203,'Dalawang paskil',(B,T)=>{
+ for(let i=0;i<2;i++){let y=44+i*79;B(9,y,302,70);B(9,y,40,70,teal);T('AB'[i],22,y+42,19,true,white);T('PILA RITO',92,y+47,34,true,i?ink:'#aaaaaa')}
+})
+add(119,194,'Tala ng pangkat',(B,T,F,R)=>{
+ B(9,44,302,36,teal);T('Paligsahan sa pagbigkas',47,68,18,true,white)
+ R(84,[9,141,313],[['Paligsahan','Sabado, alas-tres/ng hapon sa tanghalan'],['Pagpapatala','Hanggang Biyernes/sa aklatan']],51)
+})
+add(120,226,'Kuwadro sa bidyo',(B,T,F,R,dot)=>{
+ B(9,44,302,122,ink);B(15,50,290,84,white);B(95,60,130,64,teal);B(98,63,124,58,mint)
+ for(let i=0;i<7;i++)B(159,63+i*8,2,5,ink)
+ F([[199,90],[135,90],[135,81],[119,92],[135,103],[135,95],[199,95]],rust)
+ T('Hakbang 1. Itapat ang mga gilid.',41,155,15,true,white)
+ B(9,174,302,42);T('Tinig',18,200,15,true,teal);T('“Itapat ang dalawang gilid.”',74,200,16)
+})
 })();
